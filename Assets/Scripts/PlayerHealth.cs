@@ -1,9 +1,16 @@
+using System.Collections;
+using Unity.Cinemachine;
 using UnityEngine;
 
 public class PlayerHealth : MonoBehaviour
 {
     [Header("Health")]
     [SerializeField] private int maxHealth = 100;
+
+    [Header("Revival")]
+    [SerializeField] private Transform revivePoint;
+    [SerializeField, Min(0f)] private float reviveDelay = 1.5f;
+    [SerializeField] private CinemachineCamera followCamera;
 
     private int currentHealth;
     private bool isDead = false;
@@ -70,6 +77,41 @@ public class PlayerHealth : MonoBehaviour
         }
 
         Debug.Log("Player Died");
+
+        if (revivePoint != null)
+            StartCoroutine(ReviveAfterDelay());
+    }
+
+    private IEnumerator ReviveAfterDelay()
+    {
+        yield return new WaitForSeconds(reviveDelay);
+
+        Vector3 destination = revivePoint.position;
+        Vector3 displacement = destination - transform.position;
+
+        rb.linearVelocity = Vector2.zero;
+        rb.angularVelocity = 0f;
+        rb.position = destination;
+        transform.position = destination;
+        if (followCamera != null)
+            followCamera.OnTargetObjectWarped(transform, displacement);
+
+        currentHealth = maxHealth;
+        animator.ResetTrigger("Hurt");
+        animator.ResetTrigger("Attack");
+        animator.SetBool("IsDead", false);
+        animator.SetFloat("Speed", 0f);
+        animator.Play("Base Layer.Idle", 0, 0f);
+        animator.Update(0f);
+
+        isDead = false;
+        if (playerMovement != null)
+        {
+            playerMovement.HideSword();
+            playerMovement.enabled = true;
+        }
+        if (playerAttack != null)
+            playerAttack.enabled = true;
     }
 }
 
