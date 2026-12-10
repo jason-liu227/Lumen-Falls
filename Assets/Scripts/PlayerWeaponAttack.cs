@@ -14,16 +14,17 @@ public class PlayerWeaponAttack : MonoBehaviour
 
     private static readonly int AttackState = Animator.StringToHash("Base Layer.Attack");
     private static readonly int Attack2State = Animator.StringToHash("Base Layer.Attack2");
+    private static readonly int Attack3State = Animator.StringToHash("Base Layer.Attack3");
     private static readonly int ComboTrigger = Animator.StringToHash("Combo");
 
     private bool isAttacking;
-    private bool comboQueued;
+    private int queuedAttackState;
 
     private void OnDisable()
     {
         StopAllCoroutines();
         isAttacking = false;
-        comboQueued = false;
+        queuedAttackState = 0;
         playerAnimator.ResetTrigger(ComboTrigger);
         ResetWeapon();
     }
@@ -65,14 +66,18 @@ public class PlayerWeaponAttack : MonoBehaviour
         {
             StartCoroutine(Attack());
         }
-        else if (!comboQueued && playerAnimator.GetCurrentAnimatorStateInfo(0).fullPathHash == AttackState)
+        else
         {
-            comboQueued = true;
-            playerAnimator.SetTrigger(ComboTrigger);
+            int state = playerAnimator.GetCurrentAnimatorStateInfo(0).fullPathHash;
+            if ((state == AttackState || state == Attack2State) && queuedAttackState != state)
+            {
+                queuedAttackState = state;
+                playerAnimator.SetTrigger(ComboTrigger);
+            }
         }
     }
 
-    // Called by the Attack clip when the blade reaches full extension.
+    // Called by each attack clip at the start of its damage window.
     public void BeginStabDamage()
     {
         if (isActiveAndEnabled && isAttacking)
@@ -87,7 +92,7 @@ public class PlayerWeaponAttack : MonoBehaviour
     private IEnumerator Attack()
     {
         isAttacking = true;
-        comboQueued = false;
+        queuedAttackState = 0;
         playerAnimator.ResetTrigger(ComboTrigger);
         playerAnimator.SetTrigger("Attack");
 
@@ -106,13 +111,13 @@ public class PlayerWeaponAttack : MonoBehaviour
 
         ResetWeapon();
         playerAnimator.ResetTrigger(ComboTrigger);
-        comboQueued = false;
+        queuedAttackState = 0;
         isAttacking = false;
     }
 
     private bool IsAttackState()
     {
         int state = playerAnimator.GetCurrentAnimatorStateInfo(0).fullPathHash;
-        return state == AttackState || state == Attack2State;
+        return state == AttackState || state == Attack2State || state == Attack3State;
     }
 }
