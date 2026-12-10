@@ -11,6 +11,9 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] private Transform revivePoint;
     [SerializeField, Min(0f)] private float reviveDelay = 1.5f;
     [SerializeField] private CinemachineCamera followCamera;
+    [SerializeField] private CanvasGroup reviveFade;
+    [SerializeField, Min(0f)] private float fadeOutDuration = 2f;
+    [SerializeField, Min(0f)] private float fadeInDuration = 1f;
 
     private int currentHealth;
     private bool isDead = false;
@@ -30,6 +33,9 @@ public class PlayerHealth : MonoBehaviour
         playerMovement = GetComponent<PlayerMovement>();
         playerAttack = GetComponent<PlayerWeaponAttack>();
         rb = GetComponent<Rigidbody2D>();
+
+        if (reviveFade != null)
+            reviveFade.alpha = 0f;
     }
 
     public void TakeDamage(int damage)
@@ -86,6 +92,9 @@ public class PlayerHealth : MonoBehaviour
     {
         yield return new WaitForSeconds(reviveDelay);
 
+        if (reviveFade != null)
+            yield return FadeScreen(1f, fadeOutDuration);
+
         Vector3 destination = revivePoint.position;
         Vector3 displacement = destination - transform.position;
 
@@ -104,6 +113,13 @@ public class PlayerHealth : MonoBehaviour
         animator.Play("Base Layer.Idle", 0, 0f);
         animator.Update(0f);
 
+        if (reviveFade != null)
+        {
+            // Allow the camera to render the revived position behind the black overlay.
+            yield return null;
+            yield return FadeScreen(0f, fadeInDuration);
+        }
+
         isDead = false;
         if (playerMovement != null)
         {
@@ -112,6 +128,21 @@ public class PlayerHealth : MonoBehaviour
         }
         if (playerAttack != null)
             playerAttack.enabled = true;
+    }
+
+    private IEnumerator FadeScreen(float targetAlpha, float duration)
+    {
+        float startAlpha = reviveFade.alpha;
+        float elapsed = 0f;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            reviveFade.alpha = Mathf.Lerp(startAlpha, targetAlpha, elapsed / duration);
+            yield return null;
+        }
+
+        reviveFade.alpha = targetAlpha;
     }
 }
 
