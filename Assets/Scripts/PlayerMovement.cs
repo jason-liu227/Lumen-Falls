@@ -77,6 +77,12 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
+    private void OnDisable()
+    {
+        horizontalInput = 0f;
+        HideSword();
+    }
+
     private void FixedUpdate()
     {
         rb.linearVelocity = new Vector2(

@@ -13,13 +13,18 @@ public class PlayerWeaponAttack : MonoBehaviour
     [SerializeField] private SpriteRenderer swordRenderer;
 
     private static readonly int AttackState = Animator.StringToHash("Base Layer.Attack");
+    private static readonly int Attack2State = Animator.StringToHash("Base Layer.Attack2");
+    private static readonly int ComboTrigger = Animator.StringToHash("Combo");
 
     private bool isAttacking;
+    private bool comboQueued;
 
     private void OnDisable()
     {
         StopAllCoroutines();
         isAttacking = false;
+        comboQueued = false;
+        playerAnimator.ResetTrigger(ComboTrigger);
         ResetWeapon();
     }
 
@@ -53,9 +58,17 @@ public class PlayerWeaponAttack : MonoBehaviour
 
         bool attackPressed = Mouse.current?.leftButton.wasPressedThisFrame == true ||
                              Keyboard.current?.jKey.wasPressedThisFrame == true;
-        if (attackPressed && !isAttacking)
+        if (!attackPressed)
+            return;
+
+        if (!isAttacking)
         {
             StartCoroutine(Attack());
+        }
+        else if (!comboQueued && playerAnimator.GetCurrentAnimatorStateInfo(0).fullPathHash == AttackState)
+        {
+            comboQueued = true;
+            playerAnimator.SetTrigger(ComboTrigger);
         }
     }
 
@@ -66,25 +79,40 @@ public class PlayerWeaponAttack : MonoBehaviour
             swordDamage.StartDamage();
     }
 
+    public void EndStabDamage()
+    {
+        swordDamage.StopDamage();
+    }
+
     private IEnumerator Attack()
     {
         isAttacking = true;
+        comboQueued = false;
+        playerAnimator.ResetTrigger(ComboTrigger);
         playerAnimator.SetTrigger("Attack");
 
         // Wait for the Animator to evaluate the trigger.
         yield return null;
 
-        if (playerAnimator.GetCurrentAnimatorStateInfo(0).fullPathHash == AttackState)
+        if (IsAttackState())
         {
             swordRenderer.enabled = true;
             do
             {
                 yield return null;
             }
-            while (playerAnimator.GetCurrentAnimatorStateInfo(0).fullPathHash == AttackState);
+            while (IsAttackState());
         }
 
         ResetWeapon();
+        playerAnimator.ResetTrigger(ComboTrigger);
+        comboQueued = false;
         isAttacking = false;
+    }
+
+    private bool IsAttackState()
+    {
+        int state = playerAnimator.GetCurrentAnimatorStateInfo(0).fullPathHash;
+        return state == AttackState || state == Attack2State;
     }
 }
