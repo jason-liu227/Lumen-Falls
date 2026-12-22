@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: e6512475ae28da14f90502e9e114d380
+guid: 76f591a108b1ed3458b91cf4de28e1fa
 ScriptedImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -36,7 +36,7 @@ ScriptedImporter:
     spriteMeshType: 1
     alignment: 0
     spritePivot: {x: 0.5, y: 0.5}
-    spritePixelsToUnits: 128
+    spritePixelsToUnits: 100
     spriteBorder: {x: 0, y: 0, z: 0, w: 0}
     spriteGenerateFallbackPhysicsShape: 0
     generateCubemap: 6
@@ -103,7 +103,7 @@ ScriptedImporter:
     addShadowCasters: 0
     generateIndividualEvents: 1
     generateSpriteAtlas: 1
-  platformSettingsDirtyTick: 639301211060077176
+  platformSettingsDirtyTick: 0
   singleSpriteImportData:
   - name: 
     originalName: 
@@ -129,38 +129,17 @@ ScriptedImporter:
   animatedSpriteImportData:
   - name: Frame_0
     originalName: 
-    pivot: {x: 0.6292135, y: -0.028340083}
-    alignment: 9
-    border: {x: 0, y: 0, z: 0, w: 0}
-    customData: 
-    rect:
-      serializedVersion: 2
-      x: 102
-      y: 254
-      width: 89
-      height: 247
-    spriteID: b04aa92a981637249b4fbc51981965cc
-    spriteBone: []
-    spriteOutline: []
-    vertices: []
-    spritePhysicsOutline: []
-    indices: 
-    edges: []
-    tessellationDetail: 0
-    uvTransform: {x: 30, y: 247}
-  - name: Frame_1
-    originalName: 
-    pivot: {x: 0.6333333, y: -0.028340083}
+    pivot: {x: 0.6166667, y: -0.024793388}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
     rect:
       serializedVersion: 2
       x: 4
-      y: 254
-      width: 90
-      height: 247
-    spriteID: 502fddb4063aa1d40a1b145fced48d2f
+      y: 249
+      width: 120
+      height: 242
+    spriteID: ed5712d7cc7f4c6499f8e379b520f9c7
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -168,10 +147,31 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: -67, y: 247}
+    uvTransform: {x: 4, y: 249}
+  - name: Frame_1
+    originalName: 
+    pivot: {x: 0.5555556, y: -0.025316456}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 135
+      y: 4
+      width: 117
+      height: 237
+    spriteID: b2732bc78c699204693c6671cf08eb35
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 135, y: 4}
   - name: Frame_2
     originalName: 
-    pivot: {x: 0.6344086, y: -0.028925618}
+    pivot: {x: 0.54471546, y: -0.025316456}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -179,9 +179,9 @@ ScriptedImporter:
       serializedVersion: 2
       x: 4
       y: 4
-      width: 93
-      height: 242
-    spriteID: b43eaba0ead269f47a04089e5762d96f
+      width: 123
+      height: 237
+    spriteID: a272bc8c36efb1f4aaa3e6d37cf598f0
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -189,20 +189,20 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: -65, y: -3}
+    uvTransform: {x: 4, y: 4}
   - name: Frame_3
     originalName: 
-    pivot: {x: 0.6385542, y: -0.029045645}
+    pivot: {x: 0.6593407, y: -0.024489796}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
     rect:
       serializedVersion: 2
-      x: 294
-      y: 254
-      width: 83
-      height: 241
-    spriteID: 00687d8a7f8991846bdbdfd3a12eb5ed
+      x: 132
+      y: 249
+      width: 91
+      height: 245
+    spriteID: daf9118922283e74198b274b3121ad0a
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -210,60 +210,18 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 219, y: 247}
-  - name: Frame_4
-    originalName: 
-    pivot: {x: 0.63414633, y: -0.028806584}
-    alignment: 9
-    border: {x: 0, y: 0, z: 0, w: 0}
-    customData: 
-    rect:
-      serializedVersion: 2
-      x: 385
-      y: 254
-      width: 82
-      height: 243
-    spriteID: bbc1fddc3b098014996df6ba5e5b199a
-    spriteBone: []
-    spriteOutline: []
-    vertices: []
-    spritePhysicsOutline: []
-    indices: 
-    edges: []
-    tessellationDetail: 0
-    uvTransform: {x: 309, y: 247}
-  - name: Frame_5
-    originalName: 
-    pivot: {x: 0.6321839, y: -0.028455283}
-    alignment: 9
-    border: {x: 0, y: 0, z: 0, w: 0}
-    customData: 
-    rect:
-      serializedVersion: 2
-      x: 199
-      y: 254
-      width: 87
-      height: 246
-    spriteID: 4dfcf19192061274abb113982fefdd43
-    spriteBone: []
-    spriteOutline: []
-    vertices: []
-    spritePhysicsOutline: []
-    indices: 
-    edges: []
-    tessellationDetail: 0
-    uvTransform: {x: 126, y: 247}
+    uvTransform: {x: 132, y: 249}
   spriteSheetImportData: []
   tileSetImportData: []
   asepriteLayers:
   - layerIndex: 0
     uuid:
-      value0: 1291841496
+      value0: 1963741840
       value1: 0
       value2: 0
       value3: 0
     guid: 0
-    name: newlunasprite-idle
+    name: Luna_Hurt
     layerFlags: 0
     layerType: 0
     blendMode: 0
@@ -272,99 +230,45 @@ ScriptedImporter:
       frameIndex: 0
       additiveSortOrder: 0
       cellRect:
-        x: 0
-        y: 0
-        width: 256
-        height: 256
-      spriteId: b04aa92a981637249b4fbc51981965cc
+        x: 246
+        y: 6
+        width: 120
+        height: 242
+      spriteId: ed5712d7cc7f4c6499f8e379b520f9c7
     - name: Frame_1
       frameIndex: 1
       additiveSortOrder: 0
       cellRect:
-        x: 0
-        y: 0
-        width: 256
-        height: 256
-      spriteId: 502fddb4063aa1d40a1b145fced48d2f
+        x: 255
+        y: 6
+        width: 117
+        height: 237
+      spriteId: b2732bc78c699204693c6671cf08eb35
     - name: Frame_2
       frameIndex: 2
       additiveSortOrder: 0
       cellRect:
-        x: 0
-        y: 0
-        width: 256
-        height: 256
-      spriteId: b43eaba0ead269f47a04089e5762d96f
+        x: 253
+        y: 6
+        width: 123
+        height: 237
+      spriteId: a272bc8c36efb1f4aaa3e6d37cf598f0
     - name: Frame_3
       frameIndex: 3
       additiveSortOrder: 0
       cellRect:
-        x: 0
-        y: 0
-        width: 256
-        height: 256
-      spriteId: 00687d8a7f8991846bdbdfd3a12eb5ed
-    - name: Frame_4
-      frameIndex: 4
-      additiveSortOrder: 0
-      cellRect:
-        x: 0
-        y: 0
-        width: 256
-        height: 256
-      spriteId: bbc1fddc3b098014996df6ba5e5b199a
-    - name: Frame_5
-      frameIndex: 5
-      additiveSortOrder: 0
-      cellRect:
-        x: 0
-        y: 0
-        width: 256
-        height: 256
-      spriteId: 4dfcf19192061274abb113982fefdd43
+        x: 260
+        y: 6
+        width: 91
+        height: 245
+      spriteId: daf9118922283e74198b274b3121ad0a
     linkedCells: []
     tileCells: []
     tileSetIndex: 0
     parentIndex: -1
   tileSets: []
-  platformSettings:
-  - name: DefaultTexturePlatform
-    overridden: 0
-    ignorePlatformSupport: 0
-    maxTextureSize: 16384
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 0
-    compressionQuality: 50
-    forceMaximumCompressionQuality_BC6H_BC7: 0
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    androidETC2FallbackOverride: 0
-  - name: Standalone
-    overridden: 0
-    ignorePlatformSupport: 0
-    maxTextureSize: 16384
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 0
-    compressionQuality: 50
-    forceMaximumCompressionQuality_BC6H_BC7: 0
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    androidETC2FallbackOverride: 0
-  - name: Android
-    overridden: 0
-    ignorePlatformSupport: 0
-    maxTextureSize: 16384
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 0
-    compressionQuality: 50
-    forceMaximumCompressionQuality_BC6H_BC7: 0
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    androidETC2FallbackOverride: 0
+  platformSettings: []
   generatePhysicsShape: 0
   secondarySpriteTextures: []
-  previousTextureSize: {x: 512, y: 512}
-  canvasSize: {x: 256, y: 256}
+  previousTextureSize: {x: 256, y: 512}
+  canvasSize: {x: 640, y: 384}
