@@ -2689,6 +2689,7 @@ MonoBehaviour:
   playerSprite: {fileID: 1870831517}
   swordRenderer: {fileID: 1535819258}
   comboEffect: {fileID: 2100000802}
+  drawnIdlePose: {fileID: 637148497838588309, guid: b7b6bfae04ed266428f3a0a7e7b570f6, type: 3}
 --- !u!114 &1870831523
 MonoBehaviour:
   m_ObjectHideFlags: 0

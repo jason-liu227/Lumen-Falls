@@ -12,14 +12,22 @@ public class PlayerWeaponAttack : MonoBehaviour
     [SerializeField] private SpriteRenderer playerSprite;
     [SerializeField] private SpriteRenderer swordRenderer;
     [SerializeField] private SpriteRenderer comboEffect;
+    [SerializeField] private Sprite drawnIdlePose;
+    [SerializeField, Min(0f)] private float drawnIdleDuration = 3f;
 
     private static readonly int DrawState = Animator.StringToHash("Base Layer.Draw");
+    private static readonly int SheatheState = Animator.StringToHash("Base Layer.Sheathe");
+    private static readonly int IdleState = Animator.StringToHash("Base Layer.Idle");
+    private static readonly int WalkState = Animator.StringToHash("Base Layer.Walk");
     private static readonly int AttackState = Animator.StringToHash("Base Layer.Attack");
     private static readonly int Attack2State = Animator.StringToHash("Base Layer.Attack2");
     private static readonly int Attack3State = Animator.StringToHash("Base Layer.Attack3");
     private static readonly int ComboTrigger = Animator.StringToHash("Combo");
 
     private bool isAttacking;
+    private bool isHandlingSword;
+    private bool swordDrawn;
+    private float sheatheAt;
     private int queuedAttackState;
     private int requestedAttackCount;
 
@@ -27,9 +35,13 @@ public class PlayerWeaponAttack : MonoBehaviour
     {
         StopAllCoroutines();
         isAttacking = false;
+        isHandlingSword = false;
+        swordDrawn = false;
         queuedAttackState = 0;
         requestedAttackCount = 0;
         playerAnimator.ResetTrigger(ComboTrigger);
+        playerAnimator.ResetTrigger("Draw");
+        playerAnimator.ResetTrigger("Sheathe");
         ResetWeapon();
     }
 
@@ -66,10 +78,22 @@ public class PlayerWeaponAttack : MonoBehaviour
 
         bool attackPressed = Mouse.current?.leftButton.wasPressedThisFrame == true ||
                              Keyboard.current?.jKey.wasPressedThisFrame == true;
+        if (isHandlingSword)
+            return;
+
         if (!isAttacking)
         {
             if (attackPressed)
-                StartCoroutine(Attack());
+            {
+                if (swordDrawn)
+                    StartCoroutine(Attack());
+                else
+                    StartCoroutine(HandleSword(true));
+            }
+            else if (swordDrawn && Time.time >= sheatheAt)
+            {
+                StartCoroutine(HandleSword(false));
+            }
             return;
         }
 
@@ -98,6 +122,41 @@ public class PlayerWeaponAttack : MonoBehaviour
         swordDamage.StopDamage();
     }
 
+    private void LateUpdate()
+    {
+        if (!swordDrawn || isHandlingSword || isAttacking || !IsLocomotionState())
+            return;
+
+        if (drawnIdlePose != null && playerAnimator.GetCurrentAnimatorStateInfo(0).fullPathHash == IdleState)
+            playerSprite.sprite = drawnIdlePose;
+
+        swordRenderer.transform.localPosition = new Vector3(0.91263002f, 1.43907001f, 0f);
+        swordRenderer.transform.localRotation = Quaternion.Euler(0f, 0f, 120f);
+        swordRenderer.sortingOrder = 1;
+    }
+
+    private IEnumerator HandleSword(bool drawing)
+    {
+        isHandlingSword = true;
+        int state = drawing ? DrawState : SheatheState;
+        playerAnimator.SetTrigger(drawing ? "Draw" : "Sheathe");
+        yield return null;
+
+        bool entered = playerAnimator.GetCurrentAnimatorStateInfo(0).fullPathHash == state;
+        if (entered)
+            swordRenderer.enabled = true;
+
+        while (playerAnimator.GetCurrentAnimatorStateInfo(0).fullPathHash == state)
+            yield return null;
+
+        isHandlingSword = false;
+        swordDrawn = drawing && entered && IsLocomotionState();
+        if (swordDrawn)
+            sheatheAt = Time.time + drawnIdleDuration;
+        else
+            ResetWeapon();
+    }
+
     private IEnumerator Attack()
     {
         isAttacking = true;
@@ -119,7 +178,18 @@ public class PlayerWeaponAttack : MonoBehaviour
             while (IsAttackState());
         }
 
-        ResetWeapon();
+        if (IsLocomotionState())
+        {
+            EndStabDamage();
+            if (comboEffect != null)
+                comboEffect.sprite = null;
+            sheatheAt = Time.time + drawnIdleDuration;
+        }
+        else
+        {
+            swordDrawn = false;
+            ResetWeapon();
+        }
         playerAnimator.ResetTrigger(ComboTrigger);
         queuedAttackState = 0;
         requestedAttackCount = 0;
@@ -129,6 +199,12 @@ public class PlayerWeaponAttack : MonoBehaviour
     private bool IsAttackState()
     {
         int state = playerAnimator.GetCurrentAnimatorStateInfo(0).fullPathHash;
-        return state == DrawState || state == AttackState || state == Attack2State || state == Attack3State;
+        return state == AttackState || state == Attack2State || state == Attack3State;
+    }
+
+    private bool IsLocomotionState()
+    {
+        int state = playerAnimator.GetCurrentAnimatorStateInfo(0).fullPathHash;
+        return state == IdleState || state == WalkState;
     }
 }
