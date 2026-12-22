@@ -11,7 +11,9 @@ public class PlayerWeaponAttack : MonoBehaviour
     [SerializeField] private Transform swordPivot;
     [SerializeField] private SpriteRenderer playerSprite;
     [SerializeField] private SpriteRenderer swordRenderer;
+    [SerializeField] private SpriteRenderer comboEffect;
 
+    private static readonly int DrawState = Animator.StringToHash("Base Layer.Draw");
     private static readonly int AttackState = Animator.StringToHash("Base Layer.Attack");
     private static readonly int Attack2State = Animator.StringToHash("Base Layer.Attack2");
     private static readonly int Attack3State = Animator.StringToHash("Base Layer.Attack3");
@@ -19,12 +21,14 @@ public class PlayerWeaponAttack : MonoBehaviour
 
     private bool isAttacking;
     private int queuedAttackState;
+    private int requestedAttackCount;
 
     private void OnDisable()
     {
         StopAllCoroutines();
         isAttacking = false;
         queuedAttackState = 0;
+        requestedAttackCount = 0;
         playerAnimator.ResetTrigger(ComboTrigger);
         ResetWeapon();
     }
@@ -36,6 +40,9 @@ public class PlayerWeaponAttack : MonoBehaviour
 
     private void ResetWeapon()
     {
+        if (comboEffect != null)
+            comboEffect.sprite = null;
+
         if (swordRenderer != null)
             swordRenderer.enabled = false;
 
@@ -59,21 +66,23 @@ public class PlayerWeaponAttack : MonoBehaviour
 
         bool attackPressed = Mouse.current?.leftButton.wasPressedThisFrame == true ||
                              Keyboard.current?.jKey.wasPressedThisFrame == true;
-        if (!attackPressed)
-            return;
-
         if (!isAttacking)
         {
-            StartCoroutine(Attack());
+            if (attackPressed)
+                StartCoroutine(Attack());
+            return;
         }
-        else
+
+        if (attackPressed && requestedAttackCount < 3)
+            requestedAttackCount++;
+
+        int state = playerAnimator.GetCurrentAnimatorStateInfo(0).fullPathHash;
+        bool hasFollowUp = (state == AttackState && requestedAttackCount >= 2) ||
+                           (state == Attack2State && requestedAttackCount >= 3);
+        if (hasFollowUp && queuedAttackState != state)
         {
-            int state = playerAnimator.GetCurrentAnimatorStateInfo(0).fullPathHash;
-            if ((state == AttackState || state == Attack2State) && queuedAttackState != state)
-            {
-                queuedAttackState = state;
-                playerAnimator.SetTrigger(ComboTrigger);
-            }
+            queuedAttackState = state;
+            playerAnimator.SetTrigger(ComboTrigger);
         }
     }
 
@@ -93,6 +102,7 @@ public class PlayerWeaponAttack : MonoBehaviour
     {
         isAttacking = true;
         queuedAttackState = 0;
+        requestedAttackCount = 1;
         playerAnimator.ResetTrigger(ComboTrigger);
         playerAnimator.SetTrigger("Attack");
 
@@ -112,12 +122,13 @@ public class PlayerWeaponAttack : MonoBehaviour
         ResetWeapon();
         playerAnimator.ResetTrigger(ComboTrigger);
         queuedAttackState = 0;
+        requestedAttackCount = 0;
         isAttacking = false;
     }
 
     private bool IsAttackState()
     {
         int state = playerAnimator.GetCurrentAnimatorStateInfo(0).fullPathHash;
-        return state == AttackState || state == Attack2State || state == Attack3State;
+        return state == DrawState || state == AttackState || state == Attack2State || state == Attack3State;
     }
 }
