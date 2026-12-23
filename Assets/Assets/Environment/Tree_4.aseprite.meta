@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 24c5c38cfecb5b14fa5b7952c4f53ed3
+guid: b7c354028deb3c449849ad9ed426f8db
 ScriptedImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -33,10 +33,10 @@ ScriptedImporter:
     sRGBTexture: 1
     spriteMode: 2
     spriteExtrude: 1
-    spriteMeshType: 0
+    spriteMeshType: 1
     alignment: 0
     spritePivot: {x: 0.5, y: 0.5}
-    spritePixelsToUnits: 128
+    spritePixelsToUnits: 100
     spriteBorder: {x: 0, y: 0, z: 0, w: 0}
     spriteGenerateFallbackPhysicsShape: 0
     generateCubemap: 6
@@ -78,7 +78,7 @@ ScriptedImporter:
     importHiddenLayers: 0
     layerImportMode: 1
     defaultPivotSpace: 0
-    defaultPivotAlignment: 0
+    defaultPivotAlignment: 7
     customPivotPosition: {x: 0.5, y: 0.5}
     mosaicPadding: 4
     spritePadding: 0
@@ -93,7 +93,7 @@ ScriptedImporter:
     importHiddenLayers: 0
     layerImportMode: 1
     defaultPivotSpace: 0
-    defaultPivotAlignment: 0
+    defaultPivotAlignment: 7
     customPivotPosition: {x: 0.5, y: 0.5}
     mosaicPadding: 4
     spritePadding: 0
@@ -127,9 +127,9 @@ ScriptedImporter:
     tessellationDetail: 0
     uvTransform: {x: 0, y: 0}
   animatedSpriteImportData:
-  - name: Floor
+  - name: Tree_4
     originalName: 
-    pivot: {x: 0.5, y: 0.5}
+    pivot: {x: 0.35842296, y: 0}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -137,9 +137,9 @@ ScriptedImporter:
       serializedVersion: 2
       x: 4
       y: 4
-      width: 128
-      height: 128
-    spriteID: 0dbb43e3845ed9843acd966478b4f2a6
+      width: 558
+      height: 914
+    spriteID: a186e2cbad510cb4fa8ebdfa47b26edc
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -153,25 +153,25 @@ ScriptedImporter:
   asepriteLayers:
   - layerIndex: 0
     uuid:
-      value0: 1776489660
+      value0: 3550448297
       value1: 0
       value2: 0
       value3: 0
     guid: 0
-    name: Floor
+    name: Tree_4
     layerFlags: 0
     layerType: 0
     blendMode: 0
     cells:
-    - name: Floor
+    - name: Tree_4
       frameIndex: 0
       additiveSortOrder: 0
       cellRect:
-        x: 0
+        x: 248
         y: 0
-        width: 128
-        height: 128
-      spriteId: 0dbb43e3845ed9843acd966478b4f2a6
+        width: 558
+        height: 914
+      spriteId: a186e2cbad510cb4fa8ebdfa47b26edc
     linkedCells: []
     tileCells: []
     tileSetIndex: 0
@@ -180,5 +180,5 @@ ScriptedImporter:
   platformSettings: []
   generatePhysicsShape: 0
   secondarySpriteTextures: []
-  previousTextureSize: {x: 256, y: 256}
-  canvasSize: {x: 128, y: 128}
+  previousTextureSize: {x: 1024, y: 1024}
+  canvasSize: {x: 896, y: 1024}

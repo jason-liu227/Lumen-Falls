@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 6d8f19810ddbe8847bcbbf277c9f5794
+guid: 4af438ce8ed15b642bba06ea22a7abd0
 ScriptedImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -33,10 +33,10 @@ ScriptedImporter:
     sRGBTexture: 1
     spriteMode: 2
     spriteExtrude: 1
-    spriteMeshType: 0
+    spriteMeshType: 1
     alignment: 0
     spritePivot: {x: 0.5, y: 0.5}
-    spritePixelsToUnits: 120
+    spritePixelsToUnits: 100
     spriteBorder: {x: 0, y: 0, z: 0, w: 0}
     spriteGenerateFallbackPhysicsShape: 0
     generateCubemap: 6
@@ -127,9 +127,9 @@ ScriptedImporter:
     tessellationDetail: 0
     uvTransform: {x: 0, y: 0}
   animatedSpriteImportData:
-  - name: Frame_0
+  - name: Tree_3
     originalName: 
-    pivot: {x: 0.5, y: 0}
+    pivot: {x: 0.52912617, y: 0}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -137,9 +137,9 @@ ScriptedImporter:
       serializedVersion: 2
       x: 4
       y: 4
-      width: 2048
-      height: 1024
-    spriteID: 4a09d793eedd73149b3d69eee492b5fe
+      width: 824
+      height: 1002
+    spriteID: 7a4d90c2b090318418b1d8fde6d9384a
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -148,60 +148,30 @@ ScriptedImporter:
     edges: []
     tessellationDetail: 0
     uvTransform: {x: 4, y: 4}
-  - name: Frame_1
-    originalName: 
-    pivot: {x: 0.5, y: 0}
-    alignment: 9
-    border: {x: 0, y: 0, z: 0, w: 0}
-    customData: 
-    rect:
-      serializedVersion: 2
-      x: 4
-      y: 1036
-      width: 2048
-      height: 1024
-    spriteID: 00de03e3469ca8e4d87e04a573727c17
-    spriteBone: []
-    spriteOutline: []
-    vertices: []
-    spritePhysicsOutline: []
-    indices: 
-    edges: []
-    tessellationDetail: 0
-    uvTransform: {x: 4, y: 1036}
   spriteSheetImportData: []
   tileSetImportData: []
   asepriteLayers:
   - layerIndex: 0
     uuid:
-      value0: 332801758
+      value0: 14995888
       value1: 0
       value2: 0
       value3: 0
     guid: 0
-    name: Background
+    name: Tree_3
     layerFlags: 0
     layerType: 0
     blendMode: 0
     cells:
-    - name: Frame_0
+    - name: Tree_3
       frameIndex: 0
       additiveSortOrder: 0
       cellRect:
-        x: 0
+        x: 12
         y: 0
-        width: 2048
-        height: 1024
-      spriteId: 4a09d793eedd73149b3d69eee492b5fe
-    - name: Frame_1
-      frameIndex: 1
-      additiveSortOrder: 0
-      cellRect:
-        x: 0
-        y: 0
-        width: 2048
-        height: 1024
-      spriteId: 00de03e3469ca8e4d87e04a573727c17
+        width: 824
+        height: 1002
+      spriteId: 7a4d90c2b090318418b1d8fde6d9384a
     linkedCells: []
     tileCells: []
     tileSetIndex: 0
@@ -210,5 +180,5 @@ ScriptedImporter:
   platformSettings: []
   generatePhysicsShape: 0
   secondarySpriteTextures: []
-  previousTextureSize: {x: 4096, y: 4096}
-  canvasSize: {x: 2048, y: 1024}
+  previousTextureSize: {x: 1024, y: 1024}
+  canvasSize: {x: 896, y: 1024}
