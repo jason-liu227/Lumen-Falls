@@ -200,12 +200,19 @@ public class EnemyMovement : MonoBehaviour
     {
         float colliderCenterY = bodyCollider.bounds.center.y;
         int count = bodyCollider.GetContacts(groundContacts);
+        // A composed tilemap generates contacts through its composite collider,
+        // not through the source collider assigned in the Inspector.
+        Collider2D groundCollider = hopFloor;
+        if (hopFloor != null && hopFloor.compositeOperation != Collider2D.CompositeOperation.None &&
+            hopFloor.composite != null)
+            groundCollider = hopFloor.composite;
+
         for (int i = 0; i < count; i++)
         {
             ContactPoint2D contact = groundContacts[i];
             // Check support below the slime regardless of collider order in the contact.
             if (contact.point.y < colliderCenterY && Mathf.Abs(contact.normal.y) > 0.5f &&
-                (hopFloor == null || contact.collider == hopFloor || contact.otherCollider == hopFloor))
+                (groundCollider == null || contact.collider == groundCollider || contact.otherCollider == groundCollider))
                 return true;
         }
 
