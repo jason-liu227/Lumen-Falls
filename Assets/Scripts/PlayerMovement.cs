@@ -7,6 +7,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float moveSpeed = 5f;
     [SerializeField, Min(0f)] private float jumpSpeed = 6.5f;
 
+    private const float GroundAnimationGraceDuration = 0.075f;
     private static readonly int AirPhase = Animator.StringToHash("AirPhase");
     private readonly ContactPoint2D[] floorContacts = new ContactPoint2D[8];
     private Rigidbody2D rb;
@@ -15,6 +16,7 @@ public class PlayerMovement : MonoBehaviour
     private Animator animator;
 
     private float horizontalInput;
+    private float groundAnimationTimeRemaining;
     private bool jumpRequested;
     private PlayerHealth health;
 
@@ -90,6 +92,7 @@ public class PlayerMovement : MonoBehaviour
     {
         horizontalInput = 0f;
         jumpRequested = false;
+        groundAnimationTimeRemaining = 0f;
         if (animator != null)
             animator.SetInteger(AirPhase, 0);
         HideSword();
@@ -103,11 +106,17 @@ public class PlayerMovement : MonoBehaviour
         {
             verticalSpeed = jumpSpeed;
             grounded = false;
+            groundAnimationTimeRemaining = 0f;
         }
 
         jumpRequested = false;
         rb.linearVelocity = new Vector2(horizontalInput * moveSpeed, verticalSpeed);
-        animator.SetInteger(AirPhase, grounded ? 0 : (verticalSpeed > 0f ? 1 : 2));
+
+        // Tile boundaries can briefly interrupt contacts. Only smooth the animation state.
+        groundAnimationTimeRemaining = grounded
+            ? GroundAnimationGraceDuration
+            : Mathf.Max(0f, groundAnimationTimeRemaining - Time.fixedDeltaTime);
+        animator.SetInteger(AirPhase, groundAnimationTimeRemaining > 0f ? 0 : (verticalSpeed > 0f ? 1 : 2));
     }
 
     private bool HasGroundContact()
