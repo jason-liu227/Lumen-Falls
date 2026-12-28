@@ -1,16 +1,26 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public partial class PlayerWeaponAttack
 {
-    [Header("Charge (animation only)")]
+    [Header("Charge")]
     [SerializeField, Min(0f)] private float fullChargeHoldSeconds = 1f;
     [SerializeField] private SpriteRenderer chargeHand;
     [SerializeField] private Sprite[] chargeFullFrames;
     [SerializeField] private Sprite[] phoenixStartFrames;
     [SerializeField] private Sprite[] phoenixFlyFrames;
     [SerializeField] private Sprite[] phoenixFadeFrames;
-    [SerializeField] private Sprite[] phoenixHitFrames; // Reserved for the future impact animation.
+    [SerializeField] private Sprite[] phoenixHitFrames;
+
+    [Header("Charge damage and hitboxes")]
+    [SerializeField] private BoxCollider2D chargeSlashHitbox;
+    [SerializeField, Min(0)] private int chargeSlashDamage = 15;
+    [SerializeField, Min(0)] private int fullChargeSlashDamage = 25;
+    [SerializeField, Min(0)] private int chargePhoenixDamage = 15;
+    [SerializeField, Min(0)] private int fullChargePhoenixDamage = 30;
+    [SerializeField] private Vector2 phoenixHitboxSizePixels = new Vector2(200f, 120f);
+    [SerializeField] private Vector2 phoenixHitboxOffsetPixels = new Vector2(30f, -10f);
 
     private static readonly int[] ChargeFullTimes = { 40, 50, 60, 60, 70 };
     private const float ChargeHoldDuration = 0.54f;
@@ -28,6 +38,9 @@ public partial class PlayerWeaponAttack
     private int lastChargeState;
     private SpriteRenderer chargeFlash;
     private bool chargeReleased, phoenixSpawned, chargeUsesMouse;
+    private bool fullChargeReached;
+    private readonly HashSet<EnemyHealth> chargeSlashHits = new();
+    private readonly List<Collider2D> chargeSlashOverlaps = new();
     public bool IsCharging => chargeActive;
 
     private SpriteRenderer CreateChargeFlash()
@@ -56,6 +69,9 @@ public partial class PlayerWeaponAttack
             chargeUsesMouse = mousePressed;
             chargeReleased = !ReadChargeButton();
             phoenixSpawned = false;
+            fullChargeReached = false;
+            chargeSlashHits.Clear();
+            EndChargeSlashDamage();
             chargeActive = true;
             lastChargeState = 0;
             swordDamage?.StopDamage();
@@ -80,6 +96,7 @@ public partial class PlayerWeaponAttack
         int stateHash = state.fullPathHash;
         if (IsChargeState(stateHash))
         {
+            RememberFullCharge(state);
             lastChargeState = stateHash;
             return true;
         }
@@ -115,8 +132,13 @@ public partial class PlayerWeaponAttack
     {
         if (!IsCharging) return false;
         var state = ActiveAnimatorState();
-        if (!IsChargeState(state.fullPathHash)) return true;
+        if (!IsChargeState(state.fullPathHash))
+        {
+            EndChargeSlashDamage();
+            return true;
+        }
         lastChargeState = state.fullPathHash;
+        RememberFullCharge(state);
 
         // The three .anim clips own body, sword position/rotation, hand overlay,
         // and the hold/slash effects. Only the conditional visuals need code.
@@ -129,12 +151,15 @@ public partial class PlayerWeaponAttack
         }
         else if (state.fullPathHash == ChargeReleaseState)
         {
+            CheckChargeSlashDamage();
             float time = state.normalizedTime * ChargeReleaseDuration;
             if (!phoenixSpawned && time >= PhoenixLaunchTime)
             {
                 phoenixSpawned = true;
-                LunaChargePhoenix.Spawn(phoenixStartFrames, phoenixFlyFrames, phoenixFadeFrames,
-                    playerSprite, playerSprite.sprite.pixelsPerUnit);
+                LunaChargePhoenix.Spawn(phoenixStartFrames, phoenixFlyFrames, phoenixFadeFrames, phoenixHitFrames,
+                    playerSprite, playerSprite.sprite.pixelsPerUnit,
+                    fullChargeReached ? fullChargePhoenixDamage : chargePhoenixDamage,
+                    phoenixHitboxSizePixels, phoenixHitboxOffsetPixels);
             }
         }
         return true;
@@ -148,6 +173,9 @@ public partial class PlayerWeaponAttack
             if (comboEffect != null) comboEffect.sprite = null;
         }
         chargeActive = false;
+        fullChargeReached = false;
+        EndChargeSlashDamage();
+        chargeSlashHits.Clear();
         lastChargeState = 0;
         if (playerAnimator != null)
         {
@@ -155,6 +183,47 @@ public partial class PlayerWeaponAttack
             playerAnimator.SetBool(ChargeHeld, false);
         }
         if (chargeFlash != null) chargeFlash.sprite = null;
+    }
+
+    private void RememberFullCharge(AnimatorStateInfo state)
+    {
+        if (state.fullPathHash == ChargeHoldState && state.normalizedTime * ChargeHoldDuration >= fullChargeHoldSeconds)
+            fullChargeReached = true;
+    }
+
+    // Animation events on ChargeRelease delimit the damaging portion of the slash.
+    public void BeginChargeSlashDamage()
+    {
+        if (isActiveAndEnabled && IsCharging && chargeSlashHitbox != null)
+            chargeSlashHitbox.enabled = true;
+    }
+
+    public void EndChargeSlashDamage()
+    {
+        if (chargeSlashHitbox != null) chargeSlashHitbox.enabled = false;
+    }
+
+    private void CheckChargeSlashDamage()
+    {
+        if (chargeSlashHitbox == null || !chargeSlashHitbox.enabled) return;
+
+        // The clip animates this box's position and scale to the visible slash.
+        // Query every sampled pose, including already-overlapping targets.
+        Transform box = chargeSlashHitbox.transform;
+        Vector3 scale = box.lossyScale;
+        Vector2 size = Vector2.Scale(chargeSlashHitbox.size, new Vector2(Mathf.Abs(scale.x), Mathf.Abs(scale.y)));
+        Vector2 center = box.TransformPoint(chargeSlashHitbox.offset);
+        Physics2D.SyncTransforms();
+        var filter = new ContactFilter2D { useTriggers = true };
+        Physics2D.OverlapBox(center, size, box.eulerAngles.z, filter, chargeSlashOverlaps);
+        int damage = fullChargeReached ? fullChargeSlashDamage : chargeSlashDamage;
+        foreach (Collider2D other in chargeSlashOverlaps)
+        {
+            if (other == null) continue;
+            EnemyHealth enemy = other.GetComponentInParent<EnemyHealth>();
+            if (enemy != null && !enemy.IsDead && chargeSlashHits.Add(enemy))
+                enemy.TakeDamage(damage, (Vector2)playerSprite.transform.position);
+        }
     }
 
     // Frame durations are in milliseconds; the artist's variable timings are preserved.
