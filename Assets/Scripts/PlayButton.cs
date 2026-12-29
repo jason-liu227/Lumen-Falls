@@ -5,10 +5,11 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 [RequireComponent(typeof(Button), typeof(Image))]
-public class LunaPlayButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler,
+public class PlayButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler,
     ISelectHandler, IDeselectHandler
 {
     [SerializeField] private string gameScene = "VerticalSliceScene";
+    [SerializeField] private Animator titleAnimator;
     [SerializeField] private Sprite normalSprite;
     [SerializeField] private Sprite[] colourInFrames;
     [SerializeField] private Sprite[] hoverFrames;
@@ -26,7 +27,21 @@ public class LunaPlayButton : MonoBehaviour, IPointerEnterHandler, IPointerExitH
         button = GetComponent<Button>();
         image = GetComponent<Image>();
         image.sprite = normalSprite;
+        image.enabled = false;
+        button.interactable = false;
         button.onClick.AddListener(Play);
+    }
+
+    private IEnumerator Start()
+    {
+        // Wait for the non-looping title writing animation to finish.
+        while (titleAnimator != null && titleAnimator.GetCurrentAnimatorStateInfo(0).normalizedTime < 1f)
+            yield return null;
+
+        yield return new WaitForSecondsRealtime(1f);
+        image.enabled = true;
+        button.interactable = true;
+        UpdateHover();
     }
 
     private void OnDestroy()
@@ -98,7 +113,7 @@ public class LunaPlayButton : MonoBehaviour, IPointerEnterHandler, IPointerExitH
 
     private void Play()
     {
-        if (clicked)
+        if (clicked || !button.interactable)
             return;
 
         clicked = true;

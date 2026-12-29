@@ -356,8 +356,9 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5c449c960f0bb6541bc9b832543e038c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LunaPlayButton
+  m_EditorClassIdentifier: Assembly-CSharp::PlayButton
   gameScene: VerticalSliceScene
+  titleAnimator: {fileID: 2100000502}
   normalSprite: {fileID: 21300000, guid: 2a460f004389e72449dcdaaa97800075, type: 3}
   colourInFrames:
   - {fileID: -1792205215, guid: 1a2b4eb3a6a75c84aa0fcbecfd1e57e6, type: 3}
