@@ -50,6 +50,7 @@ public partial class PlayerWeaponAttack : MonoBehaviour
 
     private void Start()
     {
+        playerMana = GetComponent<PlayerMana>();
         SetSwordDrawn(false);
         ResetWeapon();
     }

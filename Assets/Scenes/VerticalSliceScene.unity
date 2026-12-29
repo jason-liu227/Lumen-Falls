@@ -17731,6 +17731,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1330635010}
+  - component: {fileID: 1330635011}
   m_Layer: 5
   m_Name: LunaHUD
   m_TagString: Untagged
@@ -17765,6 +17766,34 @@ RectTransform:
   m_AnchoredPosition: {x: 16, y: -16}
   m_SizeDelta: {x: 356, y: 104}
   m_Pivot: {x: 0, y: 1}
+--- !u!114 &1330635011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1330635009}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1de346819c03491ba5af310eb466be09, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::LunaHUD
+  playerHealth: {fileID: 1870831523}
+  playerMana: {fileID: 1870831524}
+  healthBar: {fileID: 1034050337}
+  lostBar: {fileID: 1898234278}
+  manaBar: {fileID: 415718648}
+  readyBar: {fileID: 446749354}
+  costMark: {fileID: 782330935}
+  emblem: {fileID: 400732396}
+  emblemOff: {fileID: 21300000, guid: bddbabdefca605942813944d17ddc8ee, type: 3}
+  emblemReady:
+  - {fileID: -1267083739667184071, guid: 27291da4411fbde45a44120897b3cea6, type: 3}
+  - {fileID: 3214268379880012849, guid: 27291da4411fbde45a44120897b3cea6, type: 3}
+  - {fileID: -5933715004783345614, guid: 27291da4411fbde45a44120897b3cea6, type: 3}
+  - {fileID: 4846840716323905324, guid: 27291da4411fbde45a44120897b3cea6, type: 3}
+  - {fileID: -3410168304949181515, guid: 27291da4411fbde45a44120897b3cea6, type: 3}
+  - {fileID: 2789382006959351428, guid: 27291da4411fbde45a44120897b3cea6, type: 3}
 --- !u!1 &1396697726
 GameObject:
   m_ObjectHideFlags: 0
@@ -19136,6 +19165,7 @@ GameObject:
   - component: {fileID: 1870831519}
   - component: {fileID: 1870831522}
   - component: {fileID: 1870831523}
+  - component: {fileID: 1870831524}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -19401,6 +19431,23 @@ MonoBehaviour:
   reviveFade: {fileID: 2100000703}
   fadeOutDuration: 2
   fadeInDuration: 1
+--- !u!114 &1870831524
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1870831513}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 601f047a09bd420eab859e8798c023ae, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMana
+  maxMana: 100
+  startMana: 0
+  chargeCost: 50
+  manaPerSecond: 4
+  manaPerHit: 10
 --- !u!1 &1898234276
 GameObject:
   m_ObjectHideFlags: 0

@@ -24,6 +24,8 @@ public class PlayerHealth : MonoBehaviour
     private Rigidbody2D rb;
 
     public bool IsDead => isDead;
+    public int CurrentHealth => currentHealth;
+    public int MaxHealth => maxHealth;
 
     private void Awake()
     {

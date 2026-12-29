@@ -39,6 +39,8 @@ public partial class PlayerWeaponAttack
     private SpriteRenderer chargeFlash;
     private bool chargeReleased, phoenixSpawned, chargeUsesMouse;
     private bool fullChargeReached;
+    private PlayerMana playerMana;
+    private bool chargeManaSpent;
     private readonly HashSet<EnemyHealth> chargeSlashHits = new();
     private readonly List<Collider2D> chargeSlashOverlaps = new();
     public bool IsCharging => chargeActive;
@@ -66,10 +68,14 @@ public partial class PlayerWeaponAttack
                 || !playerAnimator.HasState(0, ChargeReleaseState))
                 return false;
 
+            if (playerMana != null && !playerMana.CheckCharge())
+                return false;
+
             chargeUsesMouse = mousePressed;
             chargeReleased = !ReadChargeButton();
             phoenixSpawned = false;
             fullChargeReached = false;
+            chargeManaSpent = false;
             chargeSlashHits.Clear();
             EndChargeSlashDamage();
             chargeActive = true;
@@ -151,6 +157,12 @@ public partial class PlayerWeaponAttack
         }
         else if (state.fullPathHash == ChargeReleaseState)
         {
+            if (!chargeManaSpent)
+            {
+                if (playerMana != null)
+                    playerMana.SpendCharge();
+                chargeManaSpent = true;
+            }
             CheckChargeSlashDamage();
             float time = state.normalizedTime * ChargeReleaseDuration;
             if (!phoenixSpawned && time >= PhoenixLaunchTime)
