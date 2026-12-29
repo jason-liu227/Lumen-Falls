@@ -1,0 +1,856 @@
+fileFormatVersion: 2
+guid: 8139184d53425ad46a843fb783701353
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4785880946368598553
+    second: Play_Click_Fade_0
+  - first:
+      213: 9165171738866909551
+    second: Play_Click_Fade_1
+  - first:
+      213: -5191856248789575529
+    second: Play_Click_Fade_2
+  - first:
+      213: -6821022945544108956
+    second: Play_Click_Fade_3
+  - first:
+      213: -4338180041214707097
+    second: Play_Click_Fade_4
+  - first:
+      213: 3776932806094352644
+    second: Play_Click_Fade_5
+  - first:
+      213: 6159988277298704703
+    second: Play_Click_Fade_6
+  - first:
+      213: 7844706179515345035
+    second: Play_Click_Fade_7
+  - first:
+      213: 7546958730100319609
+    second: Play_Click_Fade_8
+  - first:
+      213: 6424546753251577704
+    second: Play_Click_Fade_9
+  - first:
+      213: -4269042392845034348
+    second: Play_Click_Fade_10
+  - first:
+      213: -2481757610245435090
+    second: Play_Click_Fade_11
+  - first:
+      213: -4185728998413923497
+    second: Play_Click_Fade_12
+  - first:
+      213: -1611932431427891155
+    second: Play_Click_Fade_13
+  - first:
+      213: -1478801937943562666
+    second: Play_Click_Fade_14
+  - first:
+      213: -7929960616579610468
+    second: Play_Click_Fade_15
+  - first:
+      213: 6951459504339904946
+    second: Play_Click_Fade_16
+  - first:
+      213: -4855595067326757695
+    second: Play_Click_Fade_17
+  - first:
+      213: 4415819075392420440
+    second: Play_Click_Fade_18
+  - first:
+      213: 8727267645415264233
+    second: Play_Click_Fade_19
+  - first:
+      213: -190570965572010231
+    second: Play_Click_Fade_20
+  - first:
+      213: -48016439937656503
+    second: Play_Click_Fade_21
+  - first:
+      213: -3339784779286046055
+    second: Play_Click_Fade_22
+  - first:
+      213: 8104301708960806361
+    second: Play_Click_Fade_23
+  - first:
+      213: 3463957166752751463
+    second: Play_Click_Fade_24
+  - first:
+      213: 5494913906148628080
+    second: Play_Click_Fade_25
+  - first:
+      213: 3550148755436306041
+    second: Play_Click_Fade_26
+  - first:
+      213: 3620730044084259268
+    second: Play_Click_Fade_27
+  - first:
+      213: -3832271463557522052
+    second: Play_Click_Fade_28
+  - first:
+      213: -6392579652795267142
+    second: Play_Click_Fade_29
+  - first:
+      213: -6964652655354536291
+    second: Play_Click_Fade_30
+  - first:
+      213: -89487948386625342
+    second: Play_Click_Fade_31
+  - first:
+      213: -8307545353947144654
+    second: Play_Click_Fade_32
+  - first:
+      213: 7459199278519614912
+    second: Play_Click_Fade_33
+  - first:
+      213: 8024805337282449536
+    second: Play_Click_Fade_34
+  - first:
+      213: -5177124605540791609
+    second: Play_Click_Fade_35
+  - first:
+      213: 363560349683395004
+    second: Play_Click_Fade_36
+  - first:
+      213: -1987259589492511596
+    second: Play_Click_Fade_37
+  - first:
+      213: -8405828007429538835
+    second: Play_Click_Fade_38
+  - first:
+      213: -2227089450223734571
+    second: Play_Click_Fade_39
+  - first:
+      213: 4109487164380657862
+    second: Play_Click_Fade_40
+  - first:
+      213: -2290329020051896921
+    second: Play_Click_Fade_41
+  - first:
+      213: 7480348852970801472
+    second: Play_Click_Fade_42
+  - first:
+      213: 5817269537141898217
+    second: Play_Click_Fade_43
+  - first:
+      213: -883350986333979045
+    second: Play_Click_Fade_44
+  - first:
+      213: -790380242047108185
+    second: Play_Click_Fade_45
+  - first:
+      213: 2220031754764092225
+    second: Play_Click_Fade_46
+  - first:
+      213: 5915318476471956815
+    second: Play_Click_Fade_47
+  - first:
+      213: 1206820317302126470
+    second: Play_Click_Fade_48
+  - first:
+      213: -3058095929156330598
+    second: Play_Click_Fade_49
+  - first:
+      213: 8523524824471043936
+    second: Play_Click_Fade_50
+  - first:
+      213: 2019110823784654912
+    second: Play_Click_Fade_51
+  - first:
+      213: 1968319410020674099
+    second: Play_Click_Fade_52
+  - first:
+      213: -6150538758944738295
+    second: Play_Click_Fade_53
+  - first:
+      213: 2815105864930870071
+    second: Play_Click_Fade_54
+  - first:
+      213: -5614285416528158911
+    second: Play_Click_Fade_55
+  - first:
+      213: -9195554569684526071
+    second: Play_Click_Fade_56
+  - first:
+      213: 7941267050138842752
+    second: Play_Click_Fade_57
+  - first:
+      213: -1902119987357541246
+    second: Play_Click_Fade_58
+  - first:
+      213: 8588341793419589964
+    second: Play_Click_Fade_59
+  - first:
+      213: 4954189143854558513
+    second: Play_Click_Fade_60
+  - first:
+      213: 7414795002920004214
+    second: Play_Click_Fade_61
+  - first:
+      213: -4204971999459114504
+    second: Play_Click_Fade_62
+  - first:
+      213: 1343657761284107824
+    second: Play_Click_Fade_63
+  - first:
+      213: -3253122577001939572
+    second: Play_Click_Fade_64
+  - first:
+      213: 4696507508574616833
+    second: Play_Click_Fade_65
+  - first:
+      213: 7873540466030785351
+    second: Play_Click_Fade_66
+  - first:
+      213: -5251005768810338814
+    second: Play_Click_Fade_67
+  - first:
+      213: 5470869787149105938
+    second: Play_Click_Fade_68
+  - first:
+      213: 493434719979398800
+    second: Play_Click_Fade_69
+  - first:
+      213: -5157681576513478743
+    second: Play_Click_Fade_70
+  - first:
+      213: -7572460916064420149
+    second: Play_Click_Fade_71
+  - first:
+      213: -3889728502109613774
+    second: Play_Click_Fade_72
+  - first:
+      213: 5590893707304776478
+    second: Play_Click_Fade_73
+  - first:
+      213: -1649935048465483661
+    second: Play_Click_Fade_74
+  - first:
+      213: 2190201343629694417
+    second: Play_Click_Fade_75
+  - first:
+      213: 674014517560738774
+    second: Play_Click_Fade_76
+  - first:
+      213: 1051763247567381161
+    second: Play_Click_Fade_77
+  - first:
+      213: 4845402650876069466
+    second: Play_Click_Fade_78
+  - first:
+      213: 7120621180980346012
+    second: Play_Click_Fade_79
+  - first:
+      213: -8564353901585171319
+    second: Play_Click_Fade_80
+  - first:
+      213: 5980173350320622866
+    second: Play_Click_Fade_81
+  - first:
+      213: 629698647349117776
+    second: Play_Click_Fade_82
+  - first:
+      213: -2360568884748381423
+    second: Play_Click_Fade_83
+  - first:
+      213: 4093237203107614340
+    second: Play_Click_Fade_84
+  - first:
+      213: -7616176472762772554
+    second: Play_Click_Fade_85
+  - first:
+      213: -2650064397053700779
+    second: Play_Click_Fade_86
+  - first:
+      213: 1795197954954010072
+    second: Play_Click_Fade_87
+  - first:
+      213: -2375195506501214084
+    second: Play_Click_Fade_88
+  - first:
+      213: -3953210339610666656
+    second: Play_Click_Fade_89
+  - first:
+      213: 1125543582502332490
+    second: Play_Click_Fade_90
+  - first:
+      213: -5845417701818277518
+    second: Play_Click_Fade_91
+  - first:
+      213: -4034964925252493172
+    second: Play_Click_Fade_92
+  - first:
+      213: 4378057862025650431
+    second: Play_Click_Fade_93
+  - first:
+      213: -4457459173168040086
+    second: Play_Click_Fade_94
+  - first:
+      213: -2137880918670034097
+    second: Play_Click_Fade_95
+  - first:
+      213: -4878511324090214535
+    second: Play_Click_Fade_96
+  - first:
+      213: -7633352839538089353
+    second: Play_Click_Fade_97
+  - first:
+      213: -2592752551116452623
+    second: Play_Click_Fade_98
+  - first:
+      213: 7949285224599517689
+    second: Play_Click_Fade_99
+  - first:
+      213: 2733576317401216157
+    second: Play_Click_Fade_100
+  - first:
+      213: 4112562652548619085
+    second: Play_Click_Fade_101
+  - first:
+      213: 4879300127049713849
+    second: Play_Click_Fade_102
+  - first:
+      213: -378849653113639678
+    second: Play_Click_Fade_103
+  - first:
+      213: 236598431225995025
+    second: Play_Click_Fade_104
+  - first:
+      213: 8616216264940361520
+    second: Play_Click_Fade_105
+  - first:
+      213: 7016881610875090685
+    second: Play_Click_Fade_106
+  - first:
+      213: -8395486579711124749
+    second: Play_Click_Fade_107
+  - first:
+      213: 3711348700700913406
+    second: Play_Click_Fade_108
+  - first:
+      213: -5028665451688426564
+    second: Play_Click_Fade_109
+  - first:
+      213: -6672861470837061065
+    second: Play_Click_Fade_110
+  - first:
+      213: -593906870430150039
+    second: Play_Click_Fade_111
+  - first:
+      213: 752584540018575491
+    second: Play_Click_Fade_112
+  - first:
+      213: -8989777534859361701
+    second: Play_Click_Fade_113
+  - first:
+      213: 2948432231665595256
+    second: Play_Click_Fade_114
+  - first:
+      213: -785804596306514989
+    second: Play_Click_Fade_115
+  - first:
+      213: 297582869014548042
+    second: Play_Click_Fade_116
+  - first:
+      213: 6679657108297497375
+    second: Play_Click_Fade_117
+  - first:
+      213: -6123807991312342481
+    second: Play_Click_Fade_118
+  - first:
+      213: 4418769713006351803
+    second: Play_Click_Fade_119
+  - first:
+      213: -3318918965552997561
+    second: Play_Click_Fade_120
+  - first:
+      213: -3997753681826077058
+    second: Play_Click_Fade_121
+  - first:
+      213: -4297797616909058131
+    second: Play_Click_Fade_122
+  - first:
+      213: 5422346248707019809
+    second: Play_Click_Fade_123
+  - first:
+      213: -8829310025055904606
+    second: Play_Click_Fade_124
+  - first:
+      213: -7457328112406652553
+    second: Play_Click_Fade_125
+  - first:
+      213: 5176800370561067181
+    second: Play_Click_Fade_126
+  - first:
+      213: 4175382911030351291
+    second: Play_Click_Fade_127
+  - first:
+      213: 2183857667551617704
+    second: Play_Click_Fade_128
+  - first:
+      213: -752266869771667632
+    second: Play_Click_Fade_129
+  - first:
+      213: -6889534804015206211
+    second: Play_Click_Fade_130
+  - first:
+      213: -323070362565586356
+    second: Play_Click_Fade_131
+  - first:
+      213: 6953645122413697869
+    second: Play_Click_Fade_132
+  - first:
+      213: -1419695607130193393
+    second: Play_Click_Fade_133
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Play_Click_Fade_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 232
+        width: 312
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4429210f2645b943b5519665211c27a
+      internalID: 1067106203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Play_Click_Fade_01
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 232
+        width: 312
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50d308ddd77abfb4080596310641480e
+      internalID: -1639252740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Play_Click_Fade_02
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 232
+        width: 312
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 781fa15d8516b244cb56d7a23d8ace08
+      internalID: -796022004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Play_Click_Fade_03
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 232
+        width: 312
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4619aff676b1944b8b5b54f899b3bb1
+      internalID: 973839904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Play_Click_Fade_04
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 232
+        width: 312
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e0aec015cb897d41bc8ab8bcb1160ea
+      internalID: 1712507686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Play_Click_Fade_05
+      rect:
+        serializedVersion: 2
+        x: 1560
+        y: 232
+        width: 312
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b57afac7623132d4c81b74517522d7d3
+      internalID: -298478334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Play_Click_Fade_06
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 116
+        width: 312
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6fa91640e220d83478dd5220ae7c7830
+      internalID: -912915007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Play_Click_Fade_07
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 116
+        width: 312
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1f73922e0f2d5648ace7e4c3002d0b5
+      internalID: 1797505970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Play_Click_Fade_08
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 116
+        width: 312
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23850caa2a9fb3f4eb2cd121f968b3e5
+      internalID: -1949137759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Play_Click_Fade_09
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 116
+        width: 312
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7093923b188a5054e965bc09556f5e04
+      internalID: 395195593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Play_Click_Fade_10
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 116
+        width: 312
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd3cc232b2aeaa840808fe1339debae5
+      internalID: -4269042392845034348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Play_Click_Fade_11
+      rect:
+        serializedVersion: 2
+        x: 1560
+        y: 116
+        width: 312
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 116a8b7db2ac94547a5ff7d2231f3fc7
+      internalID: -2481757610245435090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Play_Click_Fade_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 312
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e65f8214501aea440886135909f12b18
+      internalID: -4185728998413923497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Play_Click_Fade_13
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 0
+        width: 312
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68ed6c4081bd4fd48aa01403cf39b7ed
+      internalID: -1611932431427891155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: c8f0315d923ef924793d56d330874af6
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Play_Click_Fade_00: 1067106203
+      Play_Click_Fade_01: -1639252740
+      Play_Click_Fade_02: -796022004
+      Play_Click_Fade_03: 973839904
+      Play_Click_Fade_04: 1712507686
+      Play_Click_Fade_05: -298478334
+      Play_Click_Fade_06: -912915007
+      Play_Click_Fade_07: 1797505970
+      Play_Click_Fade_08: -1949137759
+      Play_Click_Fade_09: 395195593
+      Play_Click_Fade_10: -4269042392845034348
+      Play_Click_Fade_11: -2481757610245435090
+      Play_Click_Fade_12: -4185728998413923497
+      Play_Click_Fade_13: -1611932431427891155
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
