@@ -19,6 +19,7 @@ public class PlayerMovement : MonoBehaviour
     private float groundAnimationTimeRemaining;
     private bool jumpRequested;
     private PlayerHealth health;
+    private PlayerWeaponAttack weaponAttack;
 
     [Header("Weapon")]
     [SerializeField] private SpriteRenderer swordRenderer;
@@ -31,6 +32,7 @@ public class PlayerMovement : MonoBehaviour
         animator = GetComponent<Animator>();
 
         health = GetComponent<PlayerHealth>();
+        weaponAttack = GetComponent<PlayerWeaponAttack>();
 
         // Hide the sword when the game starts
         if (swordRenderer != null)
@@ -48,6 +50,14 @@ public class PlayerMovement : MonoBehaviour
 
         if (keyboard == null)
             return;
+
+        if (weaponAttack != null && weaponAttack.IsCharging)
+        {
+            jumpRequested = false;
+            animator.SetFloat("Speed", 0f);
+            if (keyboard.hKey.wasPressedThisFrame) health?.TakeDamage(20);
+            return;
+        }
 
         if (keyboard.spaceKey.wasPressedThisFrame)
             jumpRequested = true;
@@ -100,6 +110,11 @@ public class PlayerMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (weaponAttack != null && weaponAttack.IsCharging)
+        {
+            horizontalInput = 0f;
+            jumpRequested = false;
+        }
         float verticalSpeed = rb.linearVelocity.y;
         bool grounded = verticalSpeed <= 0.01f && HasGroundContact();
         if (jumpRequested && grounded && jumpSpeed > 0f)

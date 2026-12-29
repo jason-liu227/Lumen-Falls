@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
 
-public class PlayerWeaponAttack : MonoBehaviour
+public partial class PlayerWeaponAttack : MonoBehaviour
 {
     [Header("Components")]
     [SerializeField] private Animator playerAnimator;
@@ -33,6 +33,7 @@ public class PlayerWeaponAttack : MonoBehaviour
 
     private void OnDisable()
     {
+        CancelCharge();
         StopAllCoroutines();
         isAttacking = false;
         isHandlingSword = false;
@@ -78,6 +79,8 @@ public class PlayerWeaponAttack : MonoBehaviour
 
         bool attackPressed = Mouse.current?.leftButton.wasPressedThisFrame == true ||
                              Keyboard.current?.jKey.wasPressedThisFrame == true;
+        if (UpdateCharge())
+            return;
         if (isHandlingSword)
             return;
 
@@ -124,6 +127,8 @@ public class PlayerWeaponAttack : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (RenderCharge())
+            return;
         if (!swordDrawn || isHandlingSword || isAttacking || !IsLocomotionState())
             return;
 
