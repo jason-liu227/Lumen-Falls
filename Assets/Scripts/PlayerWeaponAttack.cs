@@ -19,6 +19,8 @@ public partial class PlayerWeaponAttack : MonoBehaviour
     private static readonly int SheatheState = Animator.StringToHash("Base Layer.Sheathe");
     private static readonly int IdleState = Animator.StringToHash("Base Layer.Idle");
     private static readonly int WalkState = Animator.StringToHash("Base Layer.Walk");
+    private static readonly int WalkSwordState = Animator.StringToHash("Base Layer.WalkSword");
+    private static readonly int SwordDrawnParameter = Animator.StringToHash("SwordDrawn");
     private static readonly int AttackState = Animator.StringToHash("Base Layer.Attack");
     private static readonly int Attack2State = Animator.StringToHash("Base Layer.Attack2");
     private static readonly int Attack3State = Animator.StringToHash("Base Layer.Attack3");
@@ -37,7 +39,7 @@ public partial class PlayerWeaponAttack : MonoBehaviour
         StopAllCoroutines();
         isAttacking = false;
         isHandlingSword = false;
-        swordDrawn = false;
+        SetSwordDrawn(false);
         queuedAttackState = 0;
         requestedAttackCount = 0;
         playerAnimator.ResetTrigger(ComboTrigger);
@@ -48,6 +50,7 @@ public partial class PlayerWeaponAttack : MonoBehaviour
 
     private void Start()
     {
+        SetSwordDrawn(false);
         ResetWeapon();
     }
 
@@ -132,6 +135,10 @@ public partial class PlayerWeaponAttack : MonoBehaviour
         if (!swordDrawn || isHandlingSword || isAttacking || !IsLocomotionState())
             return;
 
+        // WalkSword owns the body and every sword pose in its animation clip.
+        if (ActiveAnimatorState().fullPathHash == WalkSwordState)
+            return;
+
         if (drawnIdlePose != null && playerAnimator.GetCurrentAnimatorStateInfo(0).fullPathHash == IdleState)
             playerSprite.sprite = drawnIdlePose;
 
@@ -144,6 +151,8 @@ public partial class PlayerWeaponAttack : MonoBehaviour
     {
         isHandlingSword = true;
         int state = drawing ? DrawState : SheatheState;
+        // Set the Animator parameter before the clip exits to a locomotion state.
+        playerAnimator.SetBool(SwordDrawnParameter, drawing);
         playerAnimator.SetTrigger(drawing ? "Draw" : "Sheathe");
         yield return null;
 
@@ -155,7 +164,7 @@ public partial class PlayerWeaponAttack : MonoBehaviour
             yield return null;
 
         isHandlingSword = false;
-        swordDrawn = drawing && entered && IsLocomotionState();
+        SetSwordDrawn(drawing && entered && IsLocomotionState());
         if (swordDrawn)
             sheatheAt = Time.time + drawnIdleDuration;
         else
@@ -192,7 +201,7 @@ public partial class PlayerWeaponAttack : MonoBehaviour
         }
         else
         {
-            swordDrawn = false;
+            SetSwordDrawn(false);
             ResetWeapon();
         }
         playerAnimator.ResetTrigger(ComboTrigger);
@@ -210,6 +219,16 @@ public partial class PlayerWeaponAttack : MonoBehaviour
     private bool IsLocomotionState()
     {
         int state = playerAnimator.GetCurrentAnimatorStateInfo(0).fullPathHash;
-        return state == IdleState || state == WalkState;
+        return IsLocomotionState(state);
+    }
+
+    private static bool IsLocomotionState(int state) =>
+        state == IdleState || state == WalkState || state == WalkSwordState;
+
+    private void SetSwordDrawn(bool drawn)
+    {
+        swordDrawn = drawn;
+        if (playerAnimator != null)
+            playerAnimator.SetBool(SwordDrawnParameter, drawn);
     }
 }

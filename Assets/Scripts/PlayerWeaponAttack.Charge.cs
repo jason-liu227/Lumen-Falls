@@ -80,7 +80,7 @@ public partial class PlayerWeaponAttack
             playerAnimator.ResetTrigger("Draw");
             playerAnimator.ResetTrigger("Sheathe");
             if (chargeFlash == null) chargeFlash = CreateChargeFlash();
-            swordDrawn = true;
+            SetSwordDrawn(true);
             swordRenderer.enabled = true;
 
             // Input sets parameters. The Animator owns all state transitions.
@@ -101,7 +101,7 @@ public partial class PlayerWeaponAttack
             return true;
         }
 
-        bool locomotion = stateHash == IdleState || stateHash == WalkState;
+        bool locomotion = IsLocomotionState(stateHash);
         // Allow the trigger to wait for an ongoing Idle/Walk transition to finish.
         if (lastChargeState == 0 && locomotion && playerAnimator.GetInteger(ChargeAirPhase) == 0)
             return true;
@@ -109,7 +109,7 @@ public partial class PlayerWeaponAttack
         // Observe the Animator's result; never force another animation state.
         bool completed = lastChargeState == ChargeReleaseState && locomotion;
         CancelCharge();
-        swordDrawn = completed;
+        SetSwordDrawn(completed);
         if (completed)
             sheatheAt = Time.time + drawnIdleDuration;
         else
