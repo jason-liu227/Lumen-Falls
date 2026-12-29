@@ -7,6 +7,7 @@ public class WeaponDamage : MonoBehaviour
     [SerializeField] private Collider2D swordCollider;
 
     private Transform wielder;
+    private PlayerMana playerMana;
     private bool canDamage = false;
     private HashSet<EnemyHealth> hitEnemies = new HashSet<EnemyHealth>();
 
@@ -14,6 +15,7 @@ public class WeaponDamage : MonoBehaviour
     {
         PlayerMovement player = GetComponentInParent<PlayerMovement>();
         wielder = player != null ? player.transform : transform;
+        playerMana = GetComponentInParent<PlayerMana>();
 
         if (swordCollider == null)
             swordCollider = GetComponent<Collider2D>();
@@ -47,9 +49,11 @@ public class WeaponDamage : MonoBehaviour
 
         EnemyHealth enemy = other.GetComponentInParent<EnemyHealth>();
 
-        if (enemy != null && hitEnemies.Add(enemy))
+        if (enemy != null && !enemy.IsDead && hitEnemies.Add(enemy))
         {
             enemy.TakeDamage(damage, (Vector2)wielder.position);
+            if (playerMana != null)
+                playerMana.GainManaFromHit();
         }
     }
 }
