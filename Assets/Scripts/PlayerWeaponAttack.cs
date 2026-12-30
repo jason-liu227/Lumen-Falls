@@ -12,6 +12,7 @@ public partial class PlayerWeaponAttack : MonoBehaviour
     [SerializeField] private SpriteRenderer playerSprite;
     [SerializeField] private SpriteRenderer swordRenderer;
     [SerializeField] private SpriteRenderer comboEffect;
+    [SerializeField] private ButterflyCompanion butterflyCompanion;
     [SerializeField] private Sprite drawnIdlePose;
     [SerializeField, Min(0f)] private float drawnIdleDuration = 3f;
 
@@ -151,6 +152,14 @@ public partial class PlayerWeaponAttack : MonoBehaviour
     private IEnumerator HandleSword(bool drawing)
     {
         isHandlingSword = true;
+
+        if (drawing && butterflyCompanion != null && butterflyCompanion.TransformIntoSword())
+        {
+            // Wait for the flash before starting the draw animation.
+            while (!butterflyCompanion.SwordReady)
+                yield return null;
+        }
+
         int state = drawing ? DrawState : SheatheState;
         // Set the Animator parameter before the clip exits to a locomotion state.
         playerAnimator.SetBool(SwordDrawnParameter, drawing);

@@ -41,6 +41,7 @@ public partial class PlayerWeaponAttack
     private bool fullChargeReached;
     private PlayerMana playerMana;
     private bool chargeManaSpent;
+    private bool waitingForButterfly;
     private readonly HashSet<EnemyHealth> chargeSlashHits = new();
     private readonly List<Collider2D> chargeSlashOverlaps = new();
     public bool IsCharging => chargeActive;
@@ -60,8 +61,12 @@ public partial class PlayerWeaponAttack
     {
         if (!IsCharging)
         {
-            bool mousePressed = Mouse.current?.rightButton.wasPressedThisFrame == true;
-            bool keyPressed = Keyboard.current?.kKey.wasPressedThisFrame == true;
+            if (waitingForButterfly && butterflyCompanion != null && !butterflyCompanion.SwordReady)
+                return true;
+
+            bool mousePressed = waitingForButterfly ? chargeUsesMouse : Mouse.current?.rightButton.wasPressedThisFrame == true;
+            bool keyPressed = waitingForButterfly ? !chargeUsesMouse : Keyboard.current?.kKey.wasPressedThisFrame == true;
+            waitingForButterfly = false;
             if ((!mousePressed && !keyPressed) || isAttacking || isHandlingSword || !IsLocomotionState()
                 || playerAnimator.GetInteger(ChargeAirPhase) != 0
                 || !playerAnimator.HasState(0, ChargeStartState) || !playerAnimator.HasState(0, ChargeHoldState)
@@ -70,6 +75,13 @@ public partial class PlayerWeaponAttack
 
             if (playerMana != null && !playerMana.CheckCharge())
                 return false;
+
+            if (butterflyCompanion != null && butterflyCompanion.TransformIntoSword())
+            {
+                chargeUsesMouse = mousePressed;
+                waitingForButterfly = true;
+                return true;
+            }
 
             chargeUsesMouse = mousePressed;
             chargeReleased = !ReadChargeButton();
@@ -185,6 +197,7 @@ public partial class PlayerWeaponAttack
             if (comboEffect != null) comboEffect.sprite = null;
         }
         chargeActive = false;
+        waitingForButterfly = false;
         fullChargeReached = false;
         EndChargeSlashDamage();
         chargeSlashHits.Clear();
