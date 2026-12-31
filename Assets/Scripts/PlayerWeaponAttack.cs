@@ -12,6 +12,7 @@ public partial class PlayerWeaponAttack : MonoBehaviour
     [SerializeField] private SpriteRenderer playerSprite;
     [SerializeField] private SpriteRenderer swordRenderer;
     [SerializeField] private SpriteRenderer comboEffect;
+    [SerializeField] private ButterflyCompanion butterflyCompanion;
     [SerializeField] private Sprite drawnIdlePose;
     [SerializeField, Min(0f)] private float drawnIdleDuration = 3f;
 
@@ -57,6 +58,18 @@ public partial class PlayerWeaponAttack : MonoBehaviour
 
     private void ResetWeapon()
     {
+        if (butterflyCompanion != null)
+        {
+            if (swordRenderer != null && swordRenderer.enabled)
+            {
+                // The grip is measured from the sword sprite's own pivot.
+                Vector3 hilt = swordRenderer.transform.TransformPoint(new Vector3(0.01171875f, 0.8203125f, 0f));
+                butterflyCompanion.ReturnToOrbit(hilt);
+            }
+            else
+                butterflyCompanion.ReturnToOrbit();
+        }
+
         if (comboEffect != null)
             comboEffect.sprite = null;
 
@@ -90,6 +103,14 @@ public partial class PlayerWeaponAttack : MonoBehaviour
 
         if (!isAttacking)
         {
+            // Jumping, falling or getting hurt puts the weapon away.
+            if (swordDrawn && !IsLocomotionState())
+            {
+                SetSwordDrawn(false);
+                ResetWeapon();
+                return;
+            }
+
             if (attackPressed)
             {
                 if (swordDrawn)
@@ -129,6 +150,12 @@ public partial class PlayerWeaponAttack : MonoBehaviour
         swordDamage.StopDamage();
     }
 
+    // Called at the last pose of the sheathe animation.
+    public void FinishSheathe()
+    {
+        ResetWeapon();
+    }
+
     private void LateUpdate()
     {
         if (RenderCharge())
@@ -151,6 +178,14 @@ public partial class PlayerWeaponAttack : MonoBehaviour
     private IEnumerator HandleSword(bool drawing)
     {
         isHandlingSword = true;
+
+        if (drawing && butterflyCompanion != null && butterflyCompanion.TransformIntoSword())
+        {
+            // Wait for the flash before starting the draw animation.
+            while (!butterflyCompanion.SwordReady)
+                yield return null;
+        }
+
         int state = drawing ? DrawState : SheatheState;
         // Set the Animator parameter before the clip exits to a locomotion state.
         playerAnimator.SetBool(SwordDrawnParameter, drawing);
