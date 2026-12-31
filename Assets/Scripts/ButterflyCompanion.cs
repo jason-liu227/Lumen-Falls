@@ -16,14 +16,18 @@ public class ButterflyCompanion : MonoBehaviour
     [SerializeField] private Vector2 swordDrawPoint = new Vector2(0.108f, 1.082f);
     [SerializeField, Min(0.1f)] private float flightTime = 0.28f;
     [SerializeField] private float flightArc = 0.4f;
+    [SerializeField, Min(0.1f)] private float returnFlightTime = 0.31f;
 
     private SpriteRenderer butterflySprite;
     private Animator butterflyAnimator;
     private float angle;
     private float bobTime;
     private bool transforming;
+    private bool returning;
     private Vector3 flightStart;
     private float flightElapsed;
+    private Vector3 returnStart;
+    private float returnElapsed;
 
     public bool SwordReady { get; private set; }
 
@@ -41,10 +45,13 @@ public class ButterflyCompanion : MonoBehaviour
             return false;
 
         transforming = true;
+        returning = false;
         flightStart = transform.localPosition;
         flightElapsed = 0f;
+        butterflySprite.enabled = true;
         butterflySprite.sortingOrder = playerSprite.sortingOrder + 3;
         butterflySprite.color = Color.white;
+        butterflyAnimator.ResetTrigger("Return");
         butterflyAnimator.SetTrigger("Transform");
         return true;
     }
@@ -52,6 +59,9 @@ public class ButterflyCompanion : MonoBehaviour
     // Animation event on the brightest flash frame.
     public void RevealSword()
     {
+        if (!transforming)
+            return;
+
         SwordReady = true;
         transform.localPosition = DrawPosition();
     }
@@ -59,9 +69,42 @@ public class ButterflyCompanion : MonoBehaviour
     // Animation event at the end of the flash.
     public void FinishTransformation()
     {
+        if (!transforming)
+            return;
+
         SwordReady = true;
         transforming = false;
         butterflySprite.enabled = false;
+    }
+
+    public void ReturnToOrbit(Vector3 swordHilt)
+    {
+        Vector3 start = transform.parent.InverseTransformPoint(swordHilt);
+        start.y -= 0.32f;
+        BeginReturn(start);
+    }
+
+    public void ReturnToOrbit()
+    {
+        BeginReturn(transform.localPosition);
+    }
+
+    private void BeginReturn(Vector3 start)
+    {
+        if (returning || (!SwordReady && !transforming) || !isActiveAndEnabled)
+            return;
+
+        SwordReady = false;
+        transforming = false;
+        returning = true;
+        returnStart = start;
+        returnElapsed = 0f;
+        transform.localPosition = returnStart;
+        butterflySprite.enabled = true;
+        butterflySprite.sortingOrder = playerSprite.sortingOrder + 3;
+        butterflySprite.color = Color.white;
+        butterflyAnimator.ResetTrigger("Transform");
+        butterflyAnimator.SetTrigger("Return");
     }
 
     private Vector3 DrawPosition()
@@ -90,16 +133,45 @@ public class ButterflyCompanion : MonoBehaviour
         if (SwordReady)
             return;
 
+        UpdateOrbitTime();
+        Vector3 target = OrbitPosition();
+
+        if (returning)
+        {
+            returnElapsed += Time.deltaTime;
+            // Stay at the hilt for the flash, then fly back into the orbit.
+            float t = Mathf.Clamp01((returnElapsed - 0.29f) / returnFlightTime);
+            Vector3 position = Vector3.Lerp(returnStart, target, Mathf.SmoothStep(0f, 1f, t));
+            position.y += Mathf.Sin(t * Mathf.PI) * flightArc;
+            transform.localPosition = position;
+            if (t >= 1f)
+                returning = false;
+            return;
+        }
+
+        transform.localPosition = target;
+        UpdateSorting();
+    }
+
+    private void UpdateOrbitTime()
+    {
         angle += Time.deltaTime * 2f * Mathf.PI / secondsPerOrbit;
         angle = Mathf.Repeat(angle, 2f * Mathf.PI);
         bobTime += Time.deltaTime * bobsPerSecond * 2f * Mathf.PI;
         bobTime = Mathf.Repeat(bobTime, 2f * Mathf.PI);
+    }
 
+    private Vector3 OrbitPosition()
+    {
         float depth = Mathf.Sin(angle);
         float x = orbitCentre.x + Mathf.Cos(angle) * orbitRadius.x;
         float y = orbitCentre.y + depth * orbitRadius.y + Mathf.Sin(bobTime) * bobHeight;
-        transform.localPosition = new Vector3(x, y, 0f);
+        return new Vector3(x, y, 0f);
+    }
 
+    private void UpdateSorting()
+    {
+        float depth = Mathf.Sin(angle);
         // The upper part of the orbit passes behind Luna.
         if (depth > 0f)
         {

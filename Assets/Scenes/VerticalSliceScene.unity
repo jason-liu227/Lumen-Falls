@@ -25236,6 +25236,7 @@ MonoBehaviour:
   swordDrawPoint: {x: 0.108, y: 1.082}
   flightTime: 0.28
   flightArc: 0.4
+  returnFlightTime: 0.31
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

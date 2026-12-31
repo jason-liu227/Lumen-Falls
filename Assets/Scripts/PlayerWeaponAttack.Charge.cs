@@ -64,17 +64,26 @@ public partial class PlayerWeaponAttack
             if (waitingForButterfly && butterflyCompanion != null && !butterflyCompanion.SwordReady)
                 return true;
 
-            bool mousePressed = waitingForButterfly ? chargeUsesMouse : Mouse.current?.rightButton.wasPressedThisFrame == true;
-            bool keyPressed = waitingForButterfly ? !chargeUsesMouse : Keyboard.current?.kKey.wasPressedThisFrame == true;
+            bool wasWaiting = waitingForButterfly;
+            bool mousePressed = wasWaiting ? chargeUsesMouse : Mouse.current?.rightButton.wasPressedThisFrame == true;
+            bool keyPressed = wasWaiting ? !chargeUsesMouse : Keyboard.current?.kKey.wasPressedThisFrame == true;
             waitingForButterfly = false;
             if ((!mousePressed && !keyPressed) || isAttacking || isHandlingSword || !IsLocomotionState()
                 || playerAnimator.GetInteger(ChargeAirPhase) != 0
                 || !playerAnimator.HasState(0, ChargeStartState) || !playerAnimator.HasState(0, ChargeHoldState)
                 || !playerAnimator.HasState(0, ChargeReleaseState))
+            {
+                if (wasWaiting)
+                    ResetWeapon();
                 return false;
+            }
 
             if (playerMana != null && !playerMana.CheckCharge())
+            {
+                if (wasWaiting)
+                    ResetWeapon();
                 return false;
+            }
 
             if (butterflyCompanion != null && butterflyCompanion.TransformIntoSword())
             {
